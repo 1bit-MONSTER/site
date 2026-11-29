@@ -20,6 +20,7 @@
   "hf_downloads": "HF downloads",
   "note": "Note"
  },
+ "rule_top1_pct": 95.0,
  "rows": [
   {
    "quant": "Our native NVFP4 + MXFP8 Loom route (the 1bit engine's Inkling route)",
@@ -39,7 +40,8 @@
    "gsm8k_on": "39/40",
    "peak_gib": 32.25,
    "hf_downloads": null,
-   "note": "the card 1bit OS ships (#3553); size = download: UD-Q4_K_XL GGUF + the 4.2 GB MXFP8 expert file; experts read as Thinking Machines published them (NVFP4 layers 0-19 from the GGUF, MXFP8 layers 20-23); DSpark drafter, depth 3; measured from an identical local copy of the card (same program, sha256 3d57c28a); KLD and top-1 from engine#3333 / #3158 (same machine, same reference); long prompt = 8,492 tokens; Loom preset chat; drafts (depth 3)"
+   "note": "the card 1bit OS ships (#3553); size = download: UD-Q4_K_XL GGUF + the 4.2 GB MXFP8 expert file; experts read as Thinking Machines published them (NVFP4 layers 0-19 from the GGUF, MXFP8 layers 20-23); DSpark drafter, depth 3; measured from an identical local copy of the card (same program, sha256 3d57c28a); KLD and top-1 from engine#3333 / #3158 (same machine, same reference); long prompt = 8,492 tokens; Loom preset chat; drafts (depth 3)",
+   "meets_95_top1": true
   },
   {
    "quant": "Native NVFP4 + MXFP8, attention and head re-quantized to NVFP4 (opt-in speed variant)",
@@ -59,7 +61,8 @@
    "gsm8k_on": null,
    "peak_gib": 23.36,
    "hf_downloads": null,
-   "note": "opt-in speed variant; GSM8K not measured: some requests do not return on this card (reported); KLD and top-1 from engine#3333 (same machine, same reference); long prompt = 8,492 tokens; Loom preset ab; drafts (depth 3)"
+   "note": "opt-in speed variant; GSM8K not measured: some requests do not return on this card (reported); KLD and top-1 from engine#3333 (same machine, same reference); long prompt = 8,492 tokens; Loom preset ab; drafts (depth 3)",
+   "meets_95_top1": true
   },
   {
    "quant": "Native NVFP4 + MXFP8 on unsloth's older file layout (superseded by the row above)",
@@ -79,7 +82,8 @@
    "gsm8k_on": null,
    "peak_gib": 26.32,
    "hf_downloads": null,
-   "note": "KLD and top-1 from engine#3333 (same machine, same reference); long prompt = 8,492 tokens; Loom preset ab; drafts (depth 3)"
+   "note": "KLD and top-1 from engine#3333 (same machine, same reference); long prompt = 8,492 tokens; Loom preset ab; drafts (depth 3)",
+   "meets_95_top1": true
   },
   {
    "quant": "UD-Q4_K_XL",
@@ -99,7 +103,8 @@
    "gsm8k_on": "39/40",
    "peak_gib": 23.36,
    "hf_downloads": null,
-   "note": "speed + GSM8K on the Loom card the rc1 payload ships (loom-fun r9700, no drafter), via 1bit serve; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491); long prompt = 8,494 tokens"
+   "note": "speed + GSM8K on the Loom card the rc1 payload ships (loom-fun r9700, no drafter), via 1bit serve; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491); long prompt = 8,494 tokens",
+   "meets_95_top1": true
   },
   {
    "quant": "UD-IQ1_S",
@@ -119,7 +124,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "UD-IQ1_M",
@@ -139,7 +145,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "UD-IQ2_XXS",
@@ -159,7 +166,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "UD-Q2_K_XL",
@@ -179,7 +187,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "UD-IQ3_XXS",
@@ -199,7 +208,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "UD-Q3_K_XL",
@@ -219,7 +229,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "UD-IQ4_XS",
@@ -239,7 +250,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "UD-Q4_K_M",
@@ -259,7 +271,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "UD-Q8_K_XL",
@@ -279,7 +292,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "IQ2_XXS",
@@ -299,7 +313,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "IQ2_S",
@@ -319,7 +334,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "Q2_K",
@@ -339,7 +355,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "IQ2_M",
@@ -359,7 +376,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "IQ3_XXS",
@@ -379,7 +397,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q3_K_S",
@@ -399,7 +418,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "IQ3_XS",
@@ -419,7 +439,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "Q3_K_M",
@@ -439,7 +460,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q4_0",
@@ -459,7 +481,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "IQ4_XS",
@@ -479,7 +502,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "IQ3_M",
@@ -499,7 +523,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q3_K_L",
@@ -519,7 +544,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "IQ4_NL",
@@ -539,7 +565,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q4_1",
@@ -559,7 +586,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q4_K_S",
@@ -579,7 +607,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q4_K_M",
@@ -599,7 +628,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q5_K_S",
@@ -619,7 +649,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q4_K_L",
@@ -639,7 +670,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q5_K_M",
@@ -659,7 +691,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q6_K_S",
@@ -679,7 +712,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q6_K",
@@ -699,7 +733,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q6_K_L",
@@ -719,7 +754,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q8_0",
@@ -739,7 +775,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "bf16",
@@ -759,7 +796,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "IQ4_NL",
@@ -779,7 +817,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "NVFP4",
@@ -799,7 +838,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q8_0",
@@ -819,7 +859,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "BF16",
@@ -839,7 +880,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q4_K_M",
@@ -859,7 +901,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "Q6_K",
@@ -879,7 +922,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q8_0",
@@ -899,7 +943,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q4_K_M",
@@ -919,7 +964,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "OUR REPO, BELOW THE 95 % SAME-TOP-1 RULE (owner 11-29). accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "alloc24",
@@ -939,7 +985,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q5_K",
@@ -959,7 +1006,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q8_0",
@@ -979,7 +1027,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "IQ1_S",
@@ -999,7 +1048,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "IQ1_M",
@@ -1019,7 +1069,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "IQ2_XXS",
@@ -1039,7 +1090,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "Q2_K",
@@ -1059,7 +1111,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "IQ3_XXS",
@@ -1079,7 +1132,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "Q3_K_M",
@@ -1099,7 +1153,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "IQ4_XS",
@@ -1119,7 +1174,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q4_K_M",
@@ -1139,7 +1195,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q4_K_XL",
@@ -1159,7 +1216,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q5_K_M",
@@ -1179,7 +1237,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q6_K",
@@ -1199,7 +1258,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q8_0",
@@ -1219,7 +1279,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "QUASAR-QAT publisher; same per-tensor type layout as unsloth UD at this size; accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q5_0 (made by us: llama-quantize defaults + bartowski imatrix; fills a gap in the published ladder)",
@@ -1239,7 +1300,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "Q5_1 (made by us: llama-quantize defaults + bartowski imatrix; fills a gap in the published ladder)",
@@ -1259,7 +1321,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": true
   },
   {
    "quant": "IQ2_XS (made by us: llama-quantize defaults + bartowski imatrix; fills a gap in the published ladder)",
@@ -1279,7 +1342,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "IQ3_S (made by us: llama-quantize defaults + bartowski imatrix; fills a gap in the published ladder)",
@@ -1299,7 +1363,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "Q2_K_S (made by us: llama-quantize defaults + bartowski imatrix; fills a gap in the published ladder)",
@@ -1319,7 +1384,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)"
+   "note": "accuracy on the CPU arbiter: no HRX fallback on rc1 (engine#3491)",
+   "meets_95_top1": false
   },
   {
    "quant": "UD-IQ3_XXS, unsloth older layout (the WSP base)",
@@ -1339,7 +1405,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "not loadable on this engine build: made from unsloth's older Inkling file layout (734 tensors), which the 1bit engine's llama.cpp (mainline layout) rejects with check_tensor_dims: blk.24.attn_q.weight not found"
+   "note": "not loadable on this engine build: made from unsloth's older Inkling file layout (734 tensors), which the 1bit engine's llama.cpp (mainline layout) rejects with check_tensor_dims: blk.24.attn_q.weight not found",
+   "meets_95_top1": null
   },
   {
    "quant": "Weight-space-programmed UD-IQ3_XXS (jstarks; blk.17.loop_mlp_gain, blk.23.attn_output, output edited)",
@@ -1359,7 +1426,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "not loadable on this engine build: made from unsloth's older Inkling file layout (734 tensors), which the 1bit engine's llama.cpp (mainline layout) rejects with check_tensor_dims: blk.24.attn_q.weight not found. Author's own result: 135/155 on their 155-task suite vs 133/155 for the base (their measurement, not ours)."
+   "note": "not loadable on this engine build: made from unsloth's older Inkling file layout (734 tensors), which the 1bit engine's llama.cpp (mainline layout) rejects with check_tensor_dims: blk.24.attn_q.weight not found. Author's own result: 135/155 on their 155-task suite vs 133/155 for the base (their measurement, not ours).",
+   "meets_95_top1": null
   },
   {
    "quant": "WSP base + both LoRAs (always on)",
@@ -1379,7 +1447,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "not loadable on this engine build: made from unsloth's older Inkling file layout (734 tensors), which the 1bit engine's llama.cpp (mainline layout) rejects with check_tensor_dims: blk.24.attn_q.weight not found. Author's own result with their per-request adapter router: 136/155 (their measurement)."
+   "note": "not loadable on this engine build: made from unsloth's older Inkling file layout (734 tensors), which the 1bit engine's llama.cpp (mainline layout) rejects with check_tensor_dims: blk.24.attn_q.weight not found. Author's own result with their per-request adapter router: 136/155 (their measurement).",
+   "meets_95_top1": null
   },
   {
    "quant": "DFlash2 drafter, maternion (GGUF Q4_K_M-BF16)",
@@ -1399,7 +1468,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 3134,
-   "note": "load fails: 81 of the 82 tensors our DFlash2 loader expects (engine#3613)"
+   "note": "runs since engine main after v2026.49-rc1 (engine#3613, fork #524 + #528): drafted tokens accepted 87/120, 64/183, 88/117 on 3 greedy prompts (CPU, target UD-Q4_K_XL); not in the rc1 build measured here (there: 81 of 82 tensors, no load)",
+   "meets_95_top1": null
   },
   {
    "quant": "DFlash2 drafter, na0x2c6 (GGUF Q4_K_M/Q8_0/BF16)",
@@ -1419,7 +1489,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 946,
-   "note": "load fails: 81 of 82 tensors (engine#3613)"
+   "note": "runs since engine main after v2026.49-rc1 (engine#3613): accepted 87/120, 64/183, 88/117 (CPU, same 3 prompts); rc1: no load",
+   "meets_95_top1": null
   },
   {
    "quant": "DFlash2 drafter, ethanwtodd (GGUF Q8_0)",
@@ -1439,7 +1510,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 400,
-   "note": "load fails: 81 of 82 tensors (engine#3613)"
+   "note": "runs since engine main after v2026.49-rc1 (engine#3613): accepted 87/120, 64/183, 88/117 (CPU, same 3 prompts); rc1: no load",
+   "meets_95_top1": null
   },
   {
    "quant": "DFlash2 drafter, magnitudedev (GGUF BF16)",
@@ -1459,7 +1531,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 70,
-   "note": "load fails: the file has no tokenizer (tokenizer.ggml.model missing)"
+   "note": "load fails: the file has no tokenizer (tokenizer.ggml.model missing)",
+   "meets_95_top1": null
   },
   {
    "quant": "DFlash2 drafter, ufrik (GGUF BF16)",
@@ -1479,7 +1552,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 1518,
-   "note": "loads, then aborts on the first request: the target graph does not provide the layer inputs DFlash2 needs for Inkling (engine#3613)"
+   "note": "runs since engine main after v2026.49-rc1 (engine#3613) but accepts almost nothing: 0/359, 1/345, 0/353 (CPU, same 3 prompts); its file lacks token_embd_norm and lists the padded vocab rows",
+   "meets_95_top1": null
   },
   {
    "quant": "DFlash2 drafter, Maxrio (FP8 safetensors)",
@@ -1499,7 +1573,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 57,
-   "note": "not runnable on this stack: no FP8 safetensors route"
+   "note": "not runnable on this stack: no FP8 safetensors route",
+   "meets_95_top1": null
   },
   {
    "quant": "DFlash2 drafter, urakozz (AutoRound safetensors)",
@@ -1519,7 +1594,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 34,
-   "note": "not runnable on this stack: no AutoRound route"
+   "note": "not runnable on this stack: no AutoRound route",
+   "meets_95_top1": null
   },
   {
    "quant": "DFlash2 drafter, r0b0tlab (EXL3)",
@@ -1539,7 +1615,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 33,
-   "note": "not runnable on this stack: EXL3 is an ExLlama (CUDA) format"
+   "note": "not runnable on this stack: EXL3 is an ExLlama (CUDA) format",
+   "meets_95_top1": null
   },
   {
    "quant": "DFlash2 drafter, gpustack (MLX)",
@@ -1559,7 +1636,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 71,
-   "note": "not runnable on this platform: MLX is Apple-only"
+   "note": "not runnable on this platform: MLX is Apple-only",
+   "meets_95_top1": null
   }
  ]
 }

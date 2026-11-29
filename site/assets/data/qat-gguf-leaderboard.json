@@ -20,6 +20,7 @@
   "hf_downloads": "HF downloads",
   "note": "Note"
  },
+ "rule_top1_pct": 95.0,
  "rows": [
   {
    "quant": "Qwen3.5-4B: QUASAR Q4_0 (QAT)",
@@ -39,7 +40,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": ""
+   "note": "",
+   "meets_95_top1": false
   },
   {
    "quant": "Qwen3.5-4B: bartowski Q4_0 (RTN + imatrix, as published)",
@@ -59,7 +61,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": ""
+   "note": "",
+   "meets_95_top1": false
   },
   {
    "quant": "Qwen3.5-4B: Q4_0 --pure + imatrix (QUASAR's layout, made by us)",
@@ -79,7 +82,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": ""
+   "note": "",
+   "meets_95_top1": false
   },
   {
    "quant": "gemma-4-E4B-it: QUASAR Q4_0 (QAT)",
@@ -99,7 +103,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "GPU and CPU arbiter agree within 1 % (KLD, top-1); the BF16 reference scores PPL 56.7 on this text"
+   "note": "GPU and CPU arbiter agree within 1 % (KLD, top-1); the BF16 reference scores PPL 56.7 on this text",
+   "meets_95_top1": false
   },
   {
    "quant": "gemma-4-E4B-it: bartowski Q4_0 (RTN + imatrix, as published)",
@@ -119,7 +124,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "GPU and CPU arbiter agree within 1 % (KLD, top-1); the BF16 reference scores PPL 56.7 on this text"
+   "note": "GPU and CPU arbiter agree within 1 % (KLD, top-1); the BF16 reference scores PPL 56.7 on this text",
+   "meets_95_top1": false
   },
   {
    "quant": "gemma-4-E4B-it: Q4_0 --pure + imatrix (QUASAR's layout, made by us)",
@@ -139,7 +145,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "GPU and CPU arbiter agree within 1 % (KLD, top-1); the BF16 reference scores PPL 56.7 on this text"
+   "note": "GPU and CPU arbiter agree within 1 % (KLD, top-1); the BF16 reference scores PPL 56.7 on this text",
+   "meets_95_top1": false
   },
   {
    "quant": "gemma-4-12B-it: QUASAR Q4_0 (QAT)",
@@ -159,7 +166,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "left out: the BF16 reference itself scores perplexity 544 on this text in llama.cpp (GPU and CPU agree, 543.9 vs 543.5) and a Q4_0 scores better than it, so KL divergence against it does not measure quantization loss here"
+   "note": "left out: the BF16 reference itself scores perplexity 544 on this text in llama.cpp (GPU and CPU agree, 543.9 vs 543.5) and a Q4_0 scores better than it, so KL divergence against it does not measure quantization loss here",
+   "meets_95_top1": null
   },
   {
    "quant": "gemma-4-12B-it: bartowski Q4_0 (RTN + imatrix, as published)",
@@ -179,7 +187,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "left out: the BF16 reference itself scores perplexity 544 on this text in llama.cpp (GPU and CPU agree, 543.9 vs 543.5) and a Q4_0 scores better than it, so KL divergence against it does not measure quantization loss here"
+   "note": "left out: the BF16 reference itself scores perplexity 544 on this text in llama.cpp (GPU and CPU agree, 543.9 vs 543.5) and a Q4_0 scores better than it, so KL divergence against it does not measure quantization loss here",
+   "meets_95_top1": null
   },
   {
    "quant": "gemma-4-12B-it: Q4_0 --pure + imatrix (QUASAR's layout, made by us)",
@@ -199,7 +208,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "left out: the BF16 reference itself scores perplexity 544 on this text in llama.cpp (GPU and CPU agree, 543.9 vs 543.5) and a Q4_0 scores better than it, so KL divergence against it does not measure quantization loss here"
+   "note": "left out: the BF16 reference itself scores perplexity 544 on this text in llama.cpp (GPU and CPU agree, 543.9 vs 543.5) and a Q4_0 scores better than it, so KL divergence against it does not measure quantization loss here",
+   "meets_95_top1": null
   },
   {
    "quant": "Muse-Glimmer-30B: QUASAR Q4_0 (QAT)",
@@ -219,7 +229,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": "QUASAR's file is 20 % larger than bartowski's Q4_0 (18.2 vs 15.1 GiB), so this pair is not a same-size comparison"
+   "note": "QUASAR's file is 20 % larger than bartowski's Q4_0 (18.2 vs 15.1 GiB), so this pair is not a same-size comparison",
+   "meets_95_top1": false
   },
   {
    "quant": "Muse-Glimmer-30B: bartowski Q4_0 (RTN + imatrix, as published)",
@@ -239,7 +250,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": ""
+   "note": "",
+   "meets_95_top1": false
   },
   {
    "quant": "Muse-Glimmer-30B: Q4_0 --pure + imatrix (QUASAR's layout, made by us)",
@@ -259,7 +271,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": null,
-   "note": ""
+   "note": "",
+   "meets_95_top1": false
   }
  ]
 }

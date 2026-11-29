@@ -20,6 +20,7 @@
   "hf_downloads": "HF downloads",
   "note": "Note"
  },
+ "rule_top1_pct": 95.0,
  "rows": [
   {
    "quant": "UD-Q4_K_XL (llama.cpp HRX)",
@@ -39,7 +40,8 @@
    "gsm8k_on": null,
    "peak_gib": 26.38,
    "hf_downloads": 8181570,
-   "note": "long prompt = 7,286 tokens; drafter: MTP head"
+   "note": "long prompt = 7,286 tokens; drafter: MTP head",
+   "meets_95_top1": true
   },
   {
    "quant": "UD-Q4_K_XL (Loom)",
@@ -59,7 +61,8 @@
    "gsm8k_on": null,
    "peak_gib": 40.27,
    "hf_downloads": 8181570,
-   "note": "same GGUF on its Loom card; KLD measured on llama.cpp; long prompt = 7,286 tokens; Loom preset chat; drafts (depth 3)"
+   "note": "same GGUF on its Loom card; KLD measured on llama.cpp; long prompt = 7,286 tokens; Loom preset chat; drafts (depth 3)",
+   "meets_95_top1": true
   },
   {
    "quant": "abliterated-Q4_K",
@@ -79,7 +82,8 @@
    "gsm8k_on": null,
    "peak_gib": 23.43,
    "hf_downloads": 4628141,
-   "note": "fine-tune: KLD = distance from base, not quality; llama-bench failed on HRX (Loom JIT bounds proof, engine#3585), so no pp512; llama-server speeds and GSM8K measured; long prompt = 7,286 tokens; drafter: MTP head"
+   "note": "fine-tune: KLD = distance from base, not quality; llama-bench failed on HRX (Loom JIT bounds proof, engine#3585), so no pp512; llama-server speeds and GSM8K measured; long prompt = 7,286 tokens; drafter: MTP head",
+   "meets_95_top1": false
   },
   {
    "quant": "iMatrix-NVFP4-MTP",
@@ -99,7 +103,8 @@
    "gsm8k_on": null,
    "peak_gib": 21.43,
    "hf_downloads": 3335303,
-   "note": "the repo's only weights file; NVFP4 run as published; long prompt = 7,286 tokens; drafter: MTP head"
+   "note": "the repo's only weights file; NVFP4 run as published; long prompt = 7,286 tokens; drafter: MTP head",
+   "meets_95_top1": false
   },
   {
    "quant": "IQ4_XS-3.84bpw",
@@ -119,7 +124,8 @@
    "gsm8k_on": null,
    "peak_gib": 21.14,
    "hf_downloads": 2171142,
-   "note": "largest file of the repo (no Q4_K_M published); llama-bench failed on HRX (engine#3585), so no pp512; long prompt = 7,286 tokens; drafter: MTP head"
+   "note": "largest file of the repo (no Q4_K_M published); llama-bench failed on HRX (engine#3585), so no pp512; long prompt = 7,286 tokens; drafter: MTP head",
+   "meets_95_top1": false
   },
   {
    "quant": "Uncensored-Q4_K_M",
@@ -139,7 +145,8 @@
    "gsm8k_on": null,
    "peak_gib": 23.4,
    "hf_downloads": 2135073,
-   "note": "fine-tune: KLD = distance from base; llama-bench failed on HRX (engine#3585), so no pp512; long prompt = 7,286 tokens; drafter: MTP head"
+   "note": "fine-tune: KLD = distance from base; llama-bench failed on HRX (engine#3585), so no pp512; long prompt = 7,286 tokens; drafter: MTP head",
+   "meets_95_top1": false
   },
   {
    "quant": "Aggressive-Q4_K_P",
@@ -159,7 +166,8 @@
    "gsm8k_on": null,
    "peak_gib": 21.76,
    "hf_downloads": 1480657,
-   "note": "fine-tune; the repo's Q4 tier (no Q4_K_M); long prompt = 7,286 tokens; drafter: MTP head"
+   "note": "fine-tune; the repo's Q4 tier (no Q4_K_M); long prompt = 7,286 tokens; drafter: MTP head",
+   "meets_95_top1": false
   },
   {
    "quant": "Dirk-UD-Q4_K_XL",
@@ -179,7 +187,8 @@
    "gsm8k_on": null,
    "peak_gib": 26.38,
    "hf_downloads": 1419205,
-   "note": "same weights as unsloth's UD file of this type (KLD, top-1 and perplexity identical to every digit); only the chat template differs, per its card; long prompt = 7,440 tokens; drafter: MTP head"
+   "note": "same weights as unsloth's UD file of this type (KLD, top-1 and perplexity identical to every digit); only the chat template differs, per its card; long prompt = 7,440 tokens; drafter: MTP head",
+   "meets_95_top1": true
   },
   {
    "quant": "Dirk-UD-Q4_K_M",
@@ -199,7 +208,8 @@
    "gsm8k_on": null,
    "peak_gib": 24.46,
    "hf_downloads": 1419205,
-   "note": "same weights as unsloth's UD file of this type (KLD, top-1 and perplexity identical to every digit); only the chat template differs, per its card; long prompt = 7,440 tokens; drafter: MTP head"
+   "note": "same weights as unsloth's UD file of this type (KLD, top-1 and perplexity identical to every digit); only the chat template differs, per its card; long prompt = 7,440 tokens; drafter: MTP head",
+   "meets_95_top1": true
   },
   {
    "quant": "GSQ-RCO-IQ3_S",
@@ -219,7 +229,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 1310656,
-   "note": "the card's \"Recommended\" file; drafter: MTP head"
+   "note": "the card's \"Recommended\" file; drafter: MTP head",
+   "meets_95_top1": false
   },
   {
    "quant": "Qwen3.8-27B-FP8",
@@ -239,7 +250,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 7028433,
-   "note": "not runnable on this engine/platform: FP8 safetensors: the engine has no FP8 route yet"
+   "note": "not runnable on this engine/platform: FP8 safetensors: the engine has no FP8 route yet",
+   "meets_95_top1": null
   },
   {
    "quant": "Qwen3.8-27B-MLX-4bit",
@@ -259,7 +271,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 2554128,
-   "note": "not runnable on this engine/platform: MLX: Apple-only format"
+   "note": "not runnable on this engine/platform: MLX: Apple-only format",
+   "meets_95_top1": null
   },
   {
    "quant": "Qwen3.8-27B-MLX-8bit",
@@ -279,7 +292,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 2401990,
-   "note": "not runnable on this engine/platform: MLX: Apple-only format"
+   "note": "not runnable on this engine/platform: MLX: Apple-only format",
+   "meets_95_top1": null
   },
   {
    "quant": "Qwen3.8-27B-MLX-6bit",
@@ -299,7 +313,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 2399515,
-   "note": "not runnable on this engine/platform: MLX: Apple-only format"
+   "note": "not runnable on this engine/platform: MLX: Apple-only format",
+   "meets_95_top1": null
   },
   {
    "quant": "Qwen3.8-27B-MLX-5bit",
@@ -319,7 +334,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 2370733,
-   "note": "not runnable on this engine/platform: MLX: Apple-only format"
+   "note": "not runnable on this engine/platform: MLX: Apple-only format",
+   "meets_95_top1": null
   },
   {
    "quant": "Qwen3.8-27B-4bit",
@@ -339,7 +355,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 660816,
-   "note": "not runnable on this engine/platform: MLX: Apple-only format"
+   "note": "not runnable on this engine/platform: MLX: Apple-only format",
+   "meets_95_top1": null
   },
   {
    "quant": "Qwen3.8-27B-NVFP4",
@@ -359,7 +376,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 1878785,
-   "note": "not runnable on this engine/platform: NVFP4 compressed-tensors safetensors: native NVFP4 route in progress (engine #3333)"
+   "note": "not runnable on this engine/platform: NVFP4 compressed-tensors safetensors: native NVFP4 route in progress (engine #3333)",
+   "meets_95_top1": null
   },
   {
    "quant": "Qwen3.8-27B-NVFP4",
@@ -379,7 +397,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 596574,
-   "note": "not runnable on this engine/platform: NVFP4 safetensors (Model Optimizer): native NVFP4 route in progress (engine #3333)"
+   "note": "not runnable on this engine/platform: NVFP4 safetensors (Model Optimizer): native NVFP4 route in progress (engine #3333)",
+   "meets_95_top1": null
   },
   {
    "quant": "Qwen3.8-27B-AWQ-INT4",
@@ -399,7 +418,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 897610,
-   "note": "not runnable on this engine/platform: AWQ INT4 compressed-tensors: no AWQ route in the engine"
+   "note": "not runnable on this engine/platform: AWQ INT4 compressed-tensors: no AWQ route in the engine",
+   "meets_95_top1": null
   },
   {
    "quant": "QUASAR-NVFP4 (QAT)",
@@ -419,7 +439,8 @@
    "gsm8k_on": null,
    "peak_gib": null,
    "hf_downloads": 218626,
-   "note": "QAT NVFP4 (compressed-tensors); to be served natively through our NVFP4 Loom path (engine#3333); not measured yet"
+   "note": "QAT NVFP4 (compressed-tensors); to be served natively through our NVFP4 Loom path (engine#3333); not measured yet",
+   "meets_95_top1": null
   }
  ]
 }
