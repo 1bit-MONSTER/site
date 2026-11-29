@@ -83,7 +83,7 @@
    "peak_gib": 23.43,
    "hf_downloads": 4628141,
    "note": "fine-tune: KLD = distance from base, not quality; llama-bench failed on HRX (Loom JIT bounds proof, engine#3585), so no pp512; llama-server speeds and GSM8K measured; long prompt = 7,286 tokens; drafter: MTP head",
-   "meets_95_top1": false
+   "meets_95_top1": null
   },
   {
    "quant": "iMatrix-NVFP4-MTP",
@@ -146,7 +146,7 @@
    "peak_gib": 23.4,
    "hf_downloads": 2135073,
    "note": "fine-tune: KLD = distance from base; llama-bench failed on HRX (engine#3585), so no pp512; long prompt = 7,286 tokens; drafter: MTP head",
-   "meets_95_top1": false
+   "meets_95_top1": null
   },
   {
    "quant": "Aggressive-Q4_K_P",
@@ -167,7 +167,7 @@
    "peak_gib": 21.76,
    "hf_downloads": 1480657,
    "note": "fine-tune; the repo's Q4 tier (no Q4_K_M); long prompt = 7,286 tokens; drafter: MTP head",
-   "meets_95_top1": false
+   "meets_95_top1": null
   },
   {
    "quant": "Dirk-UD-Q4_K_XL",
@@ -231,6 +231,27 @@
    "hf_downloads": 1310656,
    "note": "the card's \"Recommended\" file; drafter: MTP head",
    "meets_95_top1": false
+  },
+  {
+   "quant": "1bit-Q4_0-H32",
+   "source": "1bit-MONSTER/Qwen3.8-27B-Q4_0-H32-GGUF",
+   "file": "Qwen3.8-27B-Q4_0-H32.gguf",
+   "route": "",
+   "kernel": "",
+   "size_gib": 14.84,
+   "bpw": null,
+   "kld_mean": null,
+   "top1_pct": null,
+   "pp512": null,
+   "pp6k": null,
+   "decode": null,
+   "decode_draft": null,
+   "gsm8k_off": null,
+   "gsm8k_on": null,
+   "peak_gib": null,
+   "hf_downloads": null,
+   "note": "ours, n/a: a Hadamard-rotated Q4_0 (\"H32\", onebit.hadamard_q4_0 = 32). The 1bit engine has DROPPED this format: `1bit serve` refuses it on every device (docs/serve.md), and the lean ROCm W4A4 route it was made for is gone. A CPU / stock llama.cpp build computes garbage on it (CPU arbiter: PPL 546,525), so there is no board KLD and no Loom row. Its own model card measures 89.3 % same top-1, below the 95 % rule.",
+   "meets_95_top1": null
   },
   {
    "quant": "Qwen3.8-27B-FP8",
