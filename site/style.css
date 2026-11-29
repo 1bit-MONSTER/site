@@ -134,12 +134,12 @@ h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; letter-spacing
 }
 .topnav-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); padding-block: 14px; }
 .topnav .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
-.topnav .logo .logo-svg { width: 66px; height: 21px; display: block; }
-.topnav .logo .logo-sub { font-family: var(--font-mono); font-size: 13px; color: var(--muted-strong); letter-spacing: 0.02em; }
+.topnav .logo .logo-svg { width: 121px; height: 25px; display: block; }
 /* the 1bit logo (assets/logo/, engine assets/logo/): the lit cube and the i's dot in the accent, the rest in the ink */
 .logo-svg .lg-lit { fill: var(--accent); }
 .logo-svg .lg-cube { fill: var(--fg); fill-opacity: 0.18; }
 .logo-svg .lg-word { stroke: var(--fg); }
+.logo-svg .lg-dot { fill: var(--fg); }
 
 .topnav nav { display: flex; gap: var(--gap-lg); margin-left: auto; }
 .topnav nav a { font-size: 14px; color: var(--muted-strong); white-space: nowrap; padding: 6px 0; }
