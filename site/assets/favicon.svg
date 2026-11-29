@@ -17,28 +17,13 @@ limitations under the License.
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" role="img" aria-label="1bit engine">
   <title>1bit engine</title>
   <style>
-    /* relay cubes — the banner.svg logo-relay, compressed for the tab icon:
-       one cube lights brand-blue at a time, 8s cycle, fading between states. */
-    .cube { fill: #ffffff; stroke: #010202; stroke-opacity: 0.28; }
-    .lit  { animation: relay 8s ease-in-out infinite; }
-    .c1 { animation-delay: 0s; }
-    .c2 { animation-delay: 2s; }
-    .c3 { animation-delay: 4s; }
-    .c4 { animation-delay: 6s; }
-    @keyframes relay {
-      0%   { fill: #ffffff; }
-      6%   { fill: #0230c0; }
-      22%  { fill: #0230c0; }
-      28%  { fill: #ffffff; }
-      100% { fill: #ffffff; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .lit { animation: none; }
-      .c1 { fill: #0230c0; }
-    }
+    /* the 1bit mark (assets/logo/1bit-mark.svg): one lit cube in the site's accent; follows the OS light/dark */
+    .lit { fill: #1779e1; }
+    .cube { fill: #0e1217; fill-opacity: 0.22; }
+    @media (prefers-color-scheme: dark) { .lit { fill: #6cabff; } .cube { fill: #e6ecf2; fill-opacity: 0.3; } }
   </style>
-  <rect class="cube lit c1" x="2"  y="2"  width="9" height="9" rx="2"/>
-  <rect class="cube lit c2" x="13" y="2"  width="9" height="9" rx="2"/>
-  <rect class="cube lit c3" x="2"  y="13" width="9" height="9" rx="2"/>
-  <rect class="cube lit c4" x="13" y="13" width="9" height="9" rx="2"/>
+  <rect class="lit" x="1" y="1" width="10" height="10" rx="2.2"/>
+  <rect class="cube" x="13" y="1" width="10" height="10" rx="2.2"/>
+  <rect class="cube" x="1" y="13" width="10" height="10" rx="2.2"/>
+  <rect class="cube" x="13" y="13" width="10" height="10" rx="2.2"/>
 </svg>

@@ -104,6 +104,9 @@ HF = "https://huggingface.co/1bit-MONSTER"
 TAGLINE = ("One binary to rule them all: model-agnostic local LLM inference on the AMD Ryzen AI MAX+ 395 "
            "(Strix Halo), on the Radeon 8060S iGPU through HRX and Loom and on the XDNA 2 NPU through our own NPU "
            "engine, inside AMD's Lemonade Server. Boot a stick and it serves.")
+# The home page's one-sentence hero (owner 29 Nov: a decluttered home; TAGLINE stays the longer line for llms.txt and the README page)
+HERO_LEAD = ("One binary to rule them all: model-agnostic local LLMs on the AMD Ryzen AI MAX+ 395, on its GPU and its NPU, "
+             "inside AMD's Lemonade Server.")
 # The home page's search title (without the " · 1bit engine" suffix) and description. Keep the
 # description <= DESCRIPTION_MAX characters and update it with each milestone (README.md, docs/hrx.md).
 HOME_TITLE = "Strix Halo local LLM: Ryzen AI MAX+ 395, Linux"
@@ -1000,35 +1003,32 @@ class Site:
 
     # ── home ──────────────────────────────────────────────────────────
     def home(self, rows):
-        latest = ""
+        # Owner 2026-11-09: six cards, no more (Engine, the Strix Halo guide, FAQ, Docs, Blog, Benchmarks); every doc
+        # stays one click away on the docs index and in the docs sidebar. Owner 2026-11-29: decluttered further - a
+        # one-sentence hero, one primary and one secondary button, no "site index" heading, and the latest post
+        # rides on the Blog card instead of a block of its own.
+        blog_desc = "The build log: what moved over, what got faster, what broke."
         if rows:
-            d, n, t, s, _, _, _ = rows[0]
-            latest = (f'<a class="latest-link" href="{n}.html"><span class="latest-badge"><span class="dot"></span>latest · {d}</span>'
-                      f'<span class="latest-title"><strong>{html.escape(t)}.</strong> {html.escape(clip(s, 260))}</span>'
-                      '<span class="latest-more">read the post <span class="ar">→</span></span></a>')
+            d, _, t, _, _, _, _ = rows[0]
+            blog_desc = f"Latest, {d}: {clip(t, 90)}"
 
-        def card(href, title, desc, path):
+        def card(href, title, desc):
             return (f'<a class="site-card" href="{href}"><span class="site-title">{html.escape(title)} <span class="ar">→</span></span>'
-                    f'<p class="site-desc">{html.escape(desc)}</p><span class="site-path">{html.escape(path)}</span></a>')
-        cards = [card("overview.html", "Engine", "What the engine is, what runs where, and who it is built on.", "engine"),
-                 card("docs.html", "Docs", "Every device, every component, and how to run them.", "docs"),
-                 card("blog.html", "Blog", "The build log: what moved over, what got faster, what broke.", "blog"),
-                 card("models.html", "Benchmarks", "Measured, not projected. Every number with how it was taken.", "wiki")]
-        cards[1:1] = [card(f"{n}.html", m["label"], clip(m["description"], 120), n) for n, (m, _, _) in self.landing.items()]
-        # Owner 2026-11-09: the home page carries the minimum that gets a reader interested, not one card per
-        # doc (it had grown to 49). Every doc stays one click away, on the docs index and in the docs sidebar.
-        mark = ('<svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect class="relay r1" x="2" y="2" width="9" height="9" rx="2"/>'
-                '<rect class="relay r2" x="13" y="2" width="9" height="9" rx="2"/><rect class="relay r3" x="2" y="13" width="9" height="9" rx="2"/>'
-                '<rect class="relay r4" x="13" y="13" width="9" height="9" rx="2"/></svg>')
+                    f'<p class="site-desc">{html.escape(desc)}</p></a>')
+        cards = [card("overview.html", "Engine", "What the engine is, what runs where, and who it is built on."),
+                 card("docs.html", "Docs", "Every device, every component, and how to run them."),
+                 card("blog.html", "Blog", blog_desc),
+                 card("models.html", "Benchmarks", "Measured, not projected. Every number with how it was taken.")]
+        cards[1:1] = [card(f"{n}.html", m["label"], clip(m["description"], 120)) for n, (m, _, _) in self.landing.items()]
+        if len(cards) > 6:
+            sys.exit(f"the home page carries {len(cards)} cards; the owner's rule is six at most")
         main = ('<section class="section hero-center"><div class="container">\n'
-                f"<h1>{mark}1bit engine: local LLMs on Strix Halo</h1>\n"
-                f'<p class="lead">{html.escape(TAGLINE)}</p>\n'
-                '<div class="cta-row"><a class="btn btn-primary" href="serve.html">Get started&nbsp;→</a>'
-                '<a class="btn btn-ghost" href="overview.html">Meet the engine&nbsp;→</a></div>\n'
-                f"{latest}\n</div></section>\n"
+                "<h1>1bit engine: local LLMs on Strix Halo</h1>\n"
+                f'<p class="lead">{html.escape(HERO_LEAD)}</p>\n'
+                '<div class="cta-row"><a class="btn btn-primary" href="install.html">Get started&nbsp;→</a>'
+                '<a class="btn btn-ghost" href="models.html">Benchmarks&nbsp;→</a></div>\n'
+                "</div></section>\n"
                 '<section class="section"><div class="container">\n'
-                '<span class="site-badge"><span class="dot"></span>site index</span>\n'
-                '<h2 class="index-title">Run local LLMs on Strix Halo: guides, docs and measured results</h2>\n'
                 f'<div class="site-grid">{"".join(cards)}</div>\n</div></section>')
         self.write("index", HOME_TITLE + SUFFIX, main, "home", "", description=HOME_DESCRIPTION,
                    lastmod=max(last_commit_date(ROOT / "tools" / "site.py"), self.posts_modified()),
