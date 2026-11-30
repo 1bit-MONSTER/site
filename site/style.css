@@ -134,21 +134,12 @@ h3 { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; letter-spacing
 }
 .topnav-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); padding-block: 14px; }
 .topnav .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
-.topnav .logo svg { width: 26px; height: 26px; color: var(--fg); }
-/* the 1bit relay mark: one block solid at a time, slow */
-.relay { fill: var(--surface); stroke: currentColor; stroke-opacity: 0.28; animation: logo-relay 80s ease-in-out infinite; }
-.r1 { animation-delay: 0s; }
-.r2 { animation-delay: 20s; }
-.r3 { animation-delay: 40s; }
-.r4 { animation-delay: 60s; }
-@keyframes logo-relay {
-  0%   { fill: var(--surface); }
-  13%  { fill: var(--fg); }
-  14%  { fill: var(--fg); }
-  25%  { fill: var(--surface); }
-  100% { fill: var(--surface); }
-}
-@media (prefers-reduced-motion: reduce) { .relay { animation: none; } .r1 { fill: var(--fg); } }
+.topnav .logo .logo-svg { width: 121px; height: 25px; display: block; }
+/* the 1bit logo (assets/logo/, engine assets/logo/): the lit cube and the i's dot in the accent, the rest in the ink */
+.logo-svg .lg-lit { fill: var(--accent); }
+.logo-svg .lg-cube { fill: var(--fg); fill-opacity: 0.18; }
+.logo-svg .lg-word { stroke: var(--fg); }
+.logo-svg .lg-dot { fill: var(--fg); }
 
 .topnav nav { display: flex; gap: var(--gap-lg); margin-left: auto; }
 .topnav nav a { font-size: 14px; color: var(--muted-strong); white-space: nowrap; padding: 6px 0; }
@@ -203,36 +194,10 @@ html[data-theme="dark"]  .theme-switch [data-choice="dark"] {
 /* ─── hero (centered) ──────────────────────────────────────────────── */
 .hero-center { padding-block: clamp(56px, 8vw, 112px); text-align: center; }
 .hero-center h1 { margin-bottom: var(--gap-md); }
-.hero-center h1 .mark { width: 0.72em; height: 0.72em; display: inline-block; vertical-align: -0.06em; margin-right: 0.18em; }
 .hero-center .lead { margin: var(--gap-md) auto 0; }
 .hero-narrow { max-width: 720px; margin-inline: auto; }
 
 /* ─── site index grid ──────────────────────────────────────────────── */
-.site-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--muted-strong); margin-bottom: var(--gap-lg);
-}
-.site-badge .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--status); }
-.index-title { font-size: clamp(22px, 2.6vw, 30px); margin: 0 0 var(--gap-lg); max-width: 32ch; }
-.latest-link {
-  display: flex; flex-direction: column; gap: 8px; text-align: left;
-  max-width: 680px; margin: var(--gap-lg) auto 0; padding: 18px 22px;
-  background: var(--surface); border: 1px solid var(--border);
-  border-left: 3px solid var(--accent); border-radius: var(--radius-lg);
-  transition: border-color 0.15s ease;
-}
-.latest-link:hover { border-color: var(--accent); border-left-color: var(--accent); }
-.latest-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 2px;
-}
-.latest-badge .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }
-.latest-title { font-size: 15px; line-height: 1.5; color: var(--fg); }
-.latest-more { font-family: var(--font-mono); font-size: 12px; color: var(--muted-strong); }
-.latest-more .ar { transition: transform 0.15s ease; display: inline-block; }
-.latest-link:hover .latest-more .ar { transform: translateX(3px); }
 .site-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap-md); margin-top: var(--gap-lg); }
 .site-card {
   display: flex; flex-direction: column; gap: 10px;
@@ -245,7 +210,6 @@ html[data-theme="dark"]  .theme-switch [data-choice="dark"] {
 .site-title .ar { color: var(--muted-strong); font-size: 13px; transition: transform 0.15s ease; }
 .site-card:hover .site-title .ar { transform: translateX(2px); color: var(--accent); }
 .site-desc { margin: 0; font-size: 14px; color: var(--muted-strong); }
-.site-path { font-family: var(--font-mono); font-size: 12px; color: var(--muted-strong); margin-top: auto; }
 .pillars .site-card { text-align: center; }
 
 /* ─── blog log ─────────────────────────────────────────────────────── */
