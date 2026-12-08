@@ -1,0 +1,56 @@
+# CodeQL for the public site repository.
+#
+# First-party code here is `tools/site.py` (the renderer that turns README.md and docs/*.md into
+# the pages) and `site/theme.js`; the rest of the tree is Markdown, HTML the renderer emits, and
+# data files, none of which CodeQL reads. Everything is interpreted, so the analysis is buildless
+# (`build-mode: none`) and needs no toolchain on the runner. Every action is pinned to a commit
+# (GitHub's lockdown guidance) and the token is read-only except for the one permission the job
+# needs: `security-events: write`, to upload the SARIF to code scanning. Free on public repos.
+name: codeql
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]  # `edited` catches a PR retargeted to main
+  schedule:
+    - cron: "43 3 * * 2"  # weekly, Tue 03:43 UTC (off the hourly pages rebuild)
+
+permissions:
+  contents: read  # lockdown: the token is read-only by default
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      security-events: write  # the only write in this workflow: SARIF upload
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: python
+            build-mode: none
+          - language: javascript-typescript
+            build-mode: none
+          - language: actions
+            build-mode: none
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false  # lockdown: leave no token in .git/config
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        with:
+          category: "/language:${{ matrix.language }}"
