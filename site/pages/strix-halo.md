@@ -84,6 +84,8 @@ PrismML's ternary Bonsai-2-27B already answers correctly on the NPU
 
 Every number below was taken on a Ryzen AI MAX+ 395 at the current pins; the full table, and how
 each number is taken, are on [Models measured](models.html) and [How we measure](bench.html).
+Weekly lab notes with the raw results as CSV files are on our
+[Strix Halo benchmarks Space on Hugging Face](https://1bit-monster-weekly-milestones.static.hf.space/).
 
 | model | route | measured |
 |---|---|---|
