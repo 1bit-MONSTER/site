@@ -869,6 +869,9 @@ class Site:
         """landing: (meta, markdown) of a site/pages page instead of an engine doc."""
         text = landing[1] if landing else strip_notice(src.read_text())
         if name == "overview":
+            # Raw HTML badge links bypass the Markdown link resolver.
+            text = text.replace('href="LICENSE"', f'href="{REPO}/blob/main/LICENSE"')
+            text = text.replace('href="docs/architecture.md"', 'href="architecture.html"')
             # the README's link to this site is redundant on the site itself
             text = re.sub(r"^\*\*Documentation:\*\*.*\n+", "", text, count=1, flags=re.M)
             text = re.sub(r"^\*\*Site:\*\*.*\n+", "", text, count=1, flags=re.M)
@@ -899,7 +902,7 @@ class Site:
                 asset = f"{SITE}assets/video/1bit-os-v2026.53-rc2-{key}"
                 nodes.append({"@type": "VideoObject", "name": label, "description": summary,
                               "contentUrl": asset + ".mp4", "thumbnailUrl": asset + "-poster.jpg",
-                              "uploadDate": "2027-01-01T22:48:26Z", "duration": duration,
+                              "uploadDate": "2027-01-01", "duration": duration,
                               "inLanguage": "en", "isPartOf": {"@id": page_url(name)}})
         if name == "overview":
             crumb = breadcrumb(name, ("Engine", "overview"))
