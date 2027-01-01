@@ -18,9 +18,9 @@ limitations under the License.
   <title>1bit engine</title>
   <style>
     /* the 1bit mark (assets/logo/1bit-mark.svg): one lit cube in the site's accent; follows the OS light/dark */
-    .lit { fill: #1779e1; }
-    .cube { fill: #0e1217; fill-opacity: 0.22; }
-    @media (prefers-color-scheme: dark) { .lit { fill: #6cabff; } .cube { fill: #e6ecf2; fill-opacity: 0.3; } }
+    .lit { fill: #000; }
+    .cube { fill: #000; fill-opacity: 0.22; }
+    @media (prefers-color-scheme: dark) { .lit { fill: #fff; } .cube { fill: #fff; fill-opacity: 0.3; } }
   </style>
   <rect class="lit" x="1" y="1" width="10" height="10" rx="2.2"/>
   <rect class="cube" x="13" y="1" width="10" height="10" rx="2.2"/>
