@@ -387,7 +387,7 @@ def chat_widget():
     if not re.fullmatch(r"/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", library):
         sys.exit(f"CONTEXT7_LIBRARY must be a Context7 library id like /owner/repo, not {library!r}")
     return (f'<script src="https://context7.com/widget.js" data-library="{library}" '
-            'data-color="#1779e1" data-position="bottom-right" '
+            'data-color="#333333" data-position="bottom-right" '
             'data-placeholder="Ask about the 1bit engine docs..." '
             'data-welcome-message="Ask anything about the 1bit engine: install, serving, HRX, Loom, the NPU, Lemonade." '
             'async></script>')
