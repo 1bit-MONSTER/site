@@ -108,10 +108,8 @@ HF = "https://huggingface.co/1bit-MONSTER"
 TAGLINE = "Run local GGUF models on Linux with Lemonade, test Windows x64 CPU and Vulkan in RC2, or boot 1bit OS on AMD Ryzen AI Max+ 395 (Strix Halo)."
 HOME_TITLE = "Local LLMs on Linux, Windows and Strix Halo"
 HOME_DESCRIPTION = TAGLINE
-HOME_KEYWORDS = ("model-agnostic LLM inference, one binary, local LLM, AMD Ryzen AI MAX+ 395, Strix Halo, gfx1151, Radeon 8060S, HRX, Loom, loom-serve, "
-                 "AMD NPU LLM, Ryzen AI NPU Linux, XDNA 2 NPU, live USB, boot from USB, 1bit OS, "
-                 "Lemonade Server, OpenAI-compatible API, GGUF, Qwen3.8, Zyphra ZAYA1, BitNet b1.58, ternary, "
-                 "Ternary-Bonsai, gpt-oss-20b, MXFP4, NVFP4, MTP, speculative decoding, 1bit OS, local AI")
+HOME_KEYWORDS = ("local LLM inference, GGUF, AMD Strix Halo, Radeon 8060S, XDNA 2 NPU, "
+                 "Lemonade Server, Linux, OpenAI-compatible API, 1bit OS")
 
 # The landing page stays short: what the engine is, how it ships, where the docs are. Measured
 # numbers live in the docs (engine docs/models.md -> models.html).
@@ -120,19 +118,19 @@ HOME_KEYWORDS = ("model-agnostic LLM inference, one binary, local LLM, AMD Ryzen
 # The docs themselves live in the engine repository; this is where their search text is kept.
 PAGE_META = {
     'models': ('Models measured on a Ryzen AI MAX+ 395',
-     'Models the 1bit engine is checked against, with the number each measured on Strix Halo: Qwen3.8-27B, Flash-Next, ZAYA1-8B, Bonsai, BitNet, gpt-oss-20b.'),
+     'Compare measured local LLM performance on AMD Strix Halo. Check the model, precision and device behind each result before choosing a download.'),
     'overview': ('What the 1bit engine is and what runs where',
      "Pick the right package, start your first local model and get help with Linux, Windows x64 or the Strix Halo appliance."),
     'docs': ('Documentation: serve, HRX, NPU, Lemonade',
-     'Documentation for the 1bit engine on Strix Halo: 1bit serve and its OpenAI-compatible API, Lemonade, releases, HRX, the NPU engine, Laya and the model registry.'),
+     'Set up local inference on Linux or Windows x64. Find GGUF server commands, embedded Lemonade guides, Radeon and XDNA 2 support, and installation videos.'),
     'blog': ('Blog: build notes and measured results',
-     'Notes from building the 1bit engine on AMD Strix Halo: measured results on HRX, the NPU engine, speculative decoding and quantization.'),
+     'Read 1bit engineering notes on local LLM inference, model quality, Radeon memory, XDNA 2 batching and the hardware behind published results.'),
     'serve': ('1bit serve: OpenAI-compatible local LLM server',
-     '1bit serve runs the engine behind one OpenAI-compatible API inside Lemonade: devices, model loading, strict GPU placement, --parallel, --mtp, --dflash, --laya.'),
+     'Serve a local model through an OpenAI-compatible API with 1bit serve. Check device placement, concurrent requests, streaming and speculative decoding.'),
     'lemonade': ('Lemonade Server on Strix Halo with 1bit engine',
-     'Lemonade Server on Strix Halo with the 1bit engine as its onebit backend: GGUFs on the Radeon 8060S iGPU through HRX, and models on the XDNA 2 NPU.'),
+     'Use the 1bit backend in Lemonade on Linux. Find the catalogue, select a supported model on Radeon or XDNA 2 and connect a local client.'),
     'releases': ('Releases: packages, 1bit OS, checklist',
-     "The 1bit engine's releases: the Linux tarball, the Lemonade+onebit package and 1bit OS, the pins each is built from, and the release checklist."),
+     'Check which 1bit engine packages ship with each release, how the build pins work and which tests run before the Linux packages and OS image ship.'),
     'os-v3': ('1bit OS: the Puppy Linux appliance',
      '1bit OS is a Puppy Linux appliance: ResolutePup64 with Lemonade and the engine inside, our MOK-signed kernel, headless by default, apt, persistent 1BIT-DATA.'),
     'install': ('Install 1bit OS: stick, internal disk, USB',
@@ -909,11 +907,22 @@ class Site:
             nodes += [software_node(), source_code_node()]
         elif landing:
             crumb = breadcrumb(name, (landing[0]["label"], name))
-            nodes.append(software_node())
+            if name == "windows-gguf":
+                # The Windows ZIP is only in RC2. Keep it separate from stable Linux metadata.
+                app = software_node("v2026.53-rc2")
+                app.update({"@id": page_url(name) + "#windows-rc2", "operatingSystem": "Windows x64",
+                            "description": description, "name": "1bit engine for Windows x64",
+                            "processorRequirements": "x86-64", "installUrl": page_url(name),
+                            "downloadUrl": REPO + "/releases/download/v2026.53-rc2/1bit-windows-x64.zip",
+                            "featureList": ["GGUF CPU inference", "Vulkan GPU offload", "Streaming chat"],
+                            "keywords": "Windows x64, GGUF, Vulkan, 1bit.exe"})
+                nodes.append(app)
+            else:
+                nodes.append(software_node())
         else:
             crumb = breadcrumb(name, ("Docs", "docs"), (self.labels.get(name) or heading, name))
         if name == "overview" or landing:
-            article["about"] = {"@id": SOFTWARE_ID}
+            article["about"] = {"@id": next(n["@id"] for n in nodes if n["@type"] == "SoftwareApplication")}
         faq = faq_items(text)
         if faq:
             nodes.append(faq_node(name, faq))

@@ -61,16 +61,15 @@ Rules that hold for every page (also enforced or helped by `tools/site.py`):
 | 14 | Brand | 1bit engine, 1bit.gg, 1bit-MONSTER engine | [index.html](https://1bit.gg/) | overview.html, docs.html, blog.html |
 | 15 | GGUF quant benchmarks per model | qwen3.8-27b gguf benchmark, best qwen3.8-27b gguf, inkling-2-mini gguf, inkling-2-mini quant, best gguf quant strix halo, unsloth ud quants kld, gguf kld leaderboard, ryzen ai max 395 tok/s | [blog-inkling-2-mini-qwen3.8-27b-gguf-benchmarks.html](https://1bit.gg/blog-inkling-2-mini-qwen3.8-27b-gguf-benchmarks.html) (the Qwen3.8-27B board is still being filled) | blog-inkling-on-strix-halo.html, models.html, cluster 10's primary |
 
-## Gaps, and what fills them
+## Measurement and scope
 
-| gap | why it is open | fill it with |
-|---|---|---|
-| A release page for "1bit engine download" | v2026.44 is a draft; the release post is held (`draft: true`) | the held release post, published with the release |
-| Windows searches (ryzen ai npu windows) | the engine is Linux; nothing to say that the docs say | none; Lemonade's own docs answer those |
-| Search volumes | no keyword tool was used | Google Search Console (1bit.gg as a domain property) after a month of impressions |
+The Windows guide targets CPU and Vulkan searches. AMD XDNA 2 instructions apply to Linux.
+Keep the Windows download attached to its exact prerelease until a stable Windows build ships.
 
-Closed since this map was written: **the 1bit OS gap.** `os-v3.html` (what the appliance is) and `install.html` (how to
-get it) are live since engine #859 merged on 2026-11-06; site #16 is only the release post and blocks neither.
+After deployment, compare 28 days of Search Console impressions, clicks, click-through rate and
+average position with the previous 28 days. Group by landing page, query and device. Track branded
+searches separately from hardware and setup searches. Compare package clicks only where recorded.
+Inspect the canonical URLs, sitemap coverage and video indexing reports before interpreting changes.
 
 ## Off-site
 

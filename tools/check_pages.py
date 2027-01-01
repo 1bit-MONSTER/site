@@ -103,6 +103,15 @@ def check(root):
         for field, attr in (("contentUrl", "src"), ("thumbnailUrl", "poster")):
             if {n[field] for n in media} != {"https://1bit.gg/" + v[attr] for v in videos}:
                 errors.append(f"video metadata mismatch in {field}")
+    windows = [n for n in pages["windows-gguf.html"].nodes if n.get("@type") == "SoftwareApplication"]
+    if len(windows) != 1 or windows[0].get("operatingSystem") != "Windows x64":
+        errors.append("expected one Windows application on the Windows guide")
+    else:
+        package = windows[0].get("downloadUrl", "")
+        version = windows[0].get("softwareVersion", "")
+        if (package not in pages["downloads.html"].links or
+                not package.endswith(f"/{version}/1bit-windows-x64.zip")):
+            errors.append("Windows software metadata disagrees with package list")
     locations = [x.text for x in ET.parse(root / "sitemap.xml").iterfind(".//{*}loc")]
     if sorted(locations) != sorted(index):
         errors.append(f"sitemap differs from indexable pages {index.symmetric_difference(locations)}")
