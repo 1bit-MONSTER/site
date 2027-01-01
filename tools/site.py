@@ -105,21 +105,11 @@ LEMONADE = "https://github.com/lemonade-sdk/lemonade"
 DISCORD = "https://discord.gg/fa5m4Vawpa"
 HF = "https://huggingface.co/1bit-MONSTER"
 
-TAGLINE = ("One binary to rule them all: model-agnostic local LLM inference on the AMD Ryzen AI MAX+ 395 "
-           "(Strix Halo), on the Radeon 8060S iGPU through HRX and Loom and on the XDNA 2 NPU through our own NPU "
-           "engine, inside AMD's Lemonade Server. Boot a stick and it serves.")
-# The home page's one-sentence hero (owner 29 Nov: a decluttered home; TAGLINE stays the longer line for llms.txt and the README page)
-HERO_LEAD = ("One binary to rule them all: model-agnostic local LLMs on the AMD Ryzen AI MAX+ 395, on its GPU and its NPU, "
-             "inside AMD's Lemonade Server.")
-# The home page's search title (without the " · 1bit engine" suffix) and description. Keep the
-# description <= DESCRIPTION_MAX characters and update it with each milestone (README.md, docs/hrx.md).
-HOME_TITLE = "Strix Halo local LLM: Ryzen AI MAX+ 395, Linux"
-HOME_DESCRIPTION = ("One binary serves every model on the AMD Ryzen AI MAX+ 395 (Strix Halo): GPU on HRX with AMD's Loom "
-                    "kernels, NPU on our own NPU engine. Boot from USB.")
-HOME_KEYWORDS = ("model-agnostic LLM inference, one binary, local LLM, AMD Ryzen AI MAX+ 395, Strix Halo, gfx1151, Radeon 8060S, HRX, Loom, loom-serve, "
-                 "AMD NPU LLM, Ryzen AI NPU Linux, XDNA 2 NPU, live USB, boot from USB, 1bit OS, "
-                 "Lemonade Server, OpenAI-compatible API, GGUF, Qwen3.8, Zyphra ZAYA1, BitNet b1.58, ternary, "
-                 "Ternary-Bonsai, gpt-oss-20b, MXFP4, NVFP4, MTP, speculative decoding, 1bit OS, local AI")
+TAGLINE = "Run local GGUF models on Linux with Lemonade, test Windows x64 CPU and Vulkan in RC2, or boot 1bit OS on AMD Ryzen AI Max+ 395 (Strix Halo)."
+HOME_TITLE = "Local LLMs on Linux, Windows and Strix Halo"
+HOME_DESCRIPTION = TAGLINE
+HOME_KEYWORDS = ("local LLM inference, GGUF, AMD Strix Halo, Radeon 8060S, XDNA 2 NPU, "
+                 "Lemonade Server, Linux, OpenAI-compatible API, 1bit OS")
 
 # The landing page stays short: what the engine is, how it ships, where the docs are. Measured
 # numbers live in the docs (engine docs/models.md -> models.html).
@@ -128,19 +118,19 @@ HOME_KEYWORDS = ("model-agnostic LLM inference, one binary, local LLM, AMD Ryzen
 # The docs themselves live in the engine repository; this is where their search text is kept.
 PAGE_META = {
     'models': ('Models measured on a Ryzen AI MAX+ 395',
-     'Models the 1bit engine is checked against, with the number each measured on Strix Halo: Qwen3.8-27B, Flash-Next, ZAYA1-8B, Bonsai, BitNet, gpt-oss-20b.'),
+     'Compare measured local LLM performance on AMD Strix Halo. Check the model, precision and device behind each result before choosing a download.'),
     'overview': ('What the 1bit engine is and what runs where',
-     "The engine's README: HRX on the Radeon 8060S iGPU, moving to Loom per model, our NPU runtime on the XDNA 2 NPU, the hybrid route, and Lemonade."),
+     "Pick the right package, start your first local model and get help with Linux, Windows x64 or the Strix Halo appliance."),
     'docs': ('Documentation: serve, HRX, NPU, Lemonade',
-     'Documentation for the 1bit engine on Strix Halo: 1bit serve and its OpenAI-compatible API, Lemonade, releases, HRX, the NPU engine, Laya and the model registry.'),
+     'Set up local inference on Linux or Windows x64. Find GGUF server commands, embedded Lemonade guides, Radeon and XDNA 2 support, and installation videos.'),
     'blog': ('Blog: build notes and measured results',
-     'Notes from building the 1bit engine on AMD Strix Halo: measured results on HRX, the NPU engine, speculative decoding and quantization.'),
+     'Read 1bit engineering notes on local LLM inference, model quality, Radeon memory, XDNA 2 batching and the hardware behind published results.'),
     'serve': ('1bit serve: OpenAI-compatible local LLM server',
-     '1bit serve runs the engine behind one OpenAI-compatible API inside Lemonade: devices, model loading, strict GPU placement, --parallel, --mtp, --dflash, --laya.'),
+     'Serve a local model through an OpenAI-compatible API with 1bit serve. Check device placement, concurrent requests, streaming and speculative decoding.'),
     'lemonade': ('Lemonade Server on Strix Halo with 1bit engine',
-     'Lemonade Server on Strix Halo with the 1bit engine as its onebit backend: GGUFs on the Radeon 8060S iGPU through HRX, and models on the XDNA 2 NPU.'),
+     'Use the 1bit backend in Lemonade on Linux. Find the catalogue, select a supported model on Radeon or XDNA 2 and connect a local client.'),
     'releases': ('Releases: packages, 1bit OS, checklist',
-     "The 1bit engine's releases: the Linux tarball, the Lemonade+onebit package and 1bit OS, the pins each is built from, and the release checklist."),
+     'Check which 1bit engine packages ship with each release, how the build pins work and which tests run before the Linux packages and OS image ship.'),
     'os-v3': ('1bit OS: the Puppy Linux appliance',
      '1bit OS is a Puppy Linux appliance: ResolutePup64 with Lemonade and the engine inside, our MOK-signed kernel, headless by default, apt, persistent 1BIT-DATA.'),
     'install': ('Install 1bit OS: stick, internal disk, USB',
@@ -231,7 +221,7 @@ def norm_tag(tag):
 
 
 # top bar: (label, page name or absolute URL)
-TOP = [("Engine", "overview"), ("Docs", "docs"), ("Blog", "blog"), ("Benchmarks", "models")]
+TOP = [("Downloads", "downloads"), ("Docs", "docs"), ("Benchmarks", "models"), ("Blog", "blog")]
 
 # docs sidebar groups: (title, [(doc name, label)])
 NAV = [
@@ -430,14 +420,14 @@ def software_node(version=None):
             "description": TAGLINE, "applicationCategory": "DeveloperApplication",
             "applicationSubCategory": "LLM inference engine", "operatingSystem": "Linux",
             "downloadUrl": RELEASES, "installUrl": SITE + "lemonade.html",
-            "softwareRequirements": f"AMD Ryzen AI MAX+ 395 (Strix Halo); Lemonade Server, {lemonade_pin_text(lemonade_pin())}",
+            "softwareRequirements": "A compatible local model and the runtime for the selected device",
             "license": "https://www.apache.org/licenses/LICENSE-2.0",
             "isAccessibleForFree": True,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
-            "processorRequirements": "AMD Ryzen AI MAX+ 395 (Strix Halo): Radeon 8060S iGPU (gfx1151), XDNA 2 NPU",
+            "processorRequirements": "x86-64. The appliance targets AMD Strix Halo.",
             "softwareHelp": {"@type": "CreativeWork", "url": page_url("docs")},
             "featureList": ["OpenAI-compatible API through Lemonade Server", "Radeon 8060S iGPU through AMD's HRX runtime, moving to Loom model programs",
-                            "XDNA 2 NPU on Linux through our own NPU runtime", "Any GGUF quantization, including ternary BitNet b1.58",
+                            "XDNA 2 NPU on Linux through our own NPU runtime", "Supported GGUF quantizations, including ternary BitNet b1.58",
                             "Speculative decoding: MTP and DFlash2", "1bit OS: boots from a USB stick"],
             "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "sameAs": [REPO], "keywords": HOME_KEYWORDS}
 
@@ -805,7 +795,7 @@ class Site:
                 .replace("{{title}}", html.escape(title))
                 .replace("{{description}}", html.escape(description, quote=True))
                 .replace("{{kind}}", kind)
-                .replace("{{nav}}", self.top_nav(section))
+                .replace("{{nav}}", self.top_nav(name if name in ("downloads", "models") else section))
                 .replace("{{main}}", main)
                 .replace("{{analytics}}", analytics())
                 .replace("{{chat}}", chat_widget())
@@ -877,6 +867,9 @@ class Site:
         """landing: (meta, markdown) of a site/pages page instead of an engine doc."""
         text = landing[1] if landing else strip_notice(src.read_text())
         if name == "overview":
+            # Raw HTML badge links bypass the Markdown link resolver.
+            text = text.replace('href="LICENSE"', f'href="{REPO}/blob/main/LICENSE"')
+            text = text.replace('href="docs/architecture.md"', 'href="architecture.html"')
             # the README's link to this site is redundant on the site itself
             text = re.sub(r"^\*\*Documentation:\*\*.*\n+", "", text, count=1, flags=re.M)
             text = re.sub(r"^\*\*Site:\*\*.*\n+", "", text, count=1, flags=re.M)
@@ -897,16 +890,39 @@ class Site:
         published, modified = first_commit_date(src), last_commit_date(src)
         article = article_node("TechArticle", name, heading, meta_description(description), published, modified)
         nodes = [article]
+        if name == "recordings":
+            for key, label, duration, summary in (
+                ("live", "Boot 1bit OS from a live USB", "PT29.1S",
+                 "Watch Puppy Linux boot under Secure Boot and open the Lemonade console in a virtual machine."),
+                ("install", "Install 1bit OS on a virtual disk", "PT39.4S",
+                 "Watch the RC2 installer exclude the live USB, prompt for a target and finish on a blank 60 GB disk."),
+            ):
+                asset = f"{SITE}assets/video/1bit-os-v2026.53-rc2-{key}"
+                nodes.append({"@type": "VideoObject", "name": label, "description": summary,
+                              "contentUrl": asset + ".mp4", "thumbnailUrl": asset + "-poster.jpg",
+                              "uploadDate": "2027-01-01", "duration": duration,
+                              "inLanguage": "en", "isPartOf": {"@id": page_url(name)}})
         if name == "overview":
             crumb = breadcrumb(name, ("Engine", "overview"))
             nodes += [software_node(), source_code_node()]
         elif landing:
             crumb = breadcrumb(name, (landing[0]["label"], name))
-            nodes.append(software_node())
+            if name == "windows-gguf":
+                # The Windows ZIP is only in RC2. Keep it separate from stable Linux metadata.
+                app = software_node("v2026.53-rc2")
+                app.update({"@id": page_url(name) + "#windows-rc2", "operatingSystem": "Windows x64",
+                            "description": description, "name": "1bit engine for Windows x64",
+                            "processorRequirements": "x86-64", "installUrl": page_url(name),
+                            "downloadUrl": REPO + "/releases/download/v2026.53-rc2/1bit-windows-x64.zip",
+                            "featureList": ["GGUF CPU inference", "Vulkan GPU offload", "Streaming chat"],
+                            "keywords": "Windows x64, GGUF, Vulkan, 1bit.exe"})
+                nodes.append(app)
+            else:
+                nodes.append(software_node())
         else:
             crumb = breadcrumb(name, ("Docs", "docs"), (self.labels.get(name) or heading, name))
         if name == "overview" or landing:
-            article["about"] = {"@id": SOFTWARE_ID}
+            article["about"] = {"@id": next(n["@id"] for n in nodes if n["@type"] == "SoftwareApplication")}
         faq = faq_items(text)
         if faq:
             nodes.append(faq_node(name, faq))
@@ -928,6 +944,8 @@ class Site:
             rows.append("</tbody></table></div>")
         main = (f'<div class="container docs">\n{self.sidebar("docs")}\n<article class="docs-page prose">\n'
                 "<h1>Documentation</h1>\n"
+                '<label class="doc-filter">Find a guide<input type="search" placeholder="Try Vulkan, GGUF or NPU"></label>'
+                '<p id="matches" role="status"></p>'
                 f'<p class="lead">How to run the engine, what each device does, and how the pieces fit. '
                 f'Measured numbers are on the <a href="{WIKI}">wiki</a>.</p>\n' + "\n".join(rows) +
                 "\n</article>\n</div>")
@@ -1036,35 +1054,14 @@ class Site:
 
     # ── home ──────────────────────────────────────────────────────────
     def home(self, rows):
-        # Owner 2026-11-09: six cards, no more (Engine, the Strix Halo guide, FAQ, Docs, Blog, Benchmarks); every doc
-        # stays one click away on the docs index and in the docs sidebar. Owner 2026-11-29: decluttered further - a
-        # one-sentence hero, one primary and one secondary button, no "site index" heading, and the latest post
-        # rides on the Blog card instead of a block of its own.
-        blog_desc = "The build log: what moved over, what got faster, what broke."
+        latest = ""
         if rows:
-            d, _, t, _, _, _, _ = rows[0]
-            blog_desc = f"Latest, {d}: {clip(t, 90)}"
-
-        def card(href, title, desc):
-            return (f'<a class="site-card" href="{href}"><span class="site-title">{html.escape(title)} <span class="ar">→</span></span>'
-                    f'<p class="site-desc">{html.escape(desc)}</p></a>')
-        cards = [card("overview.html", "Engine", "What the engine is, what runs where, and who it is built on."),
-                 card("docs.html", "Docs", "Every device, every component, and how to run them."),
-                 card("blog.html", "Blog", blog_desc),
-                 card("models.html", "Benchmarks", "Measured, not projected. Every number with how it was taken.")]
-        cards[1:1] = [card(f"{n}.html", m["label"], clip(m["description"], 120)) for n, (m, _, _) in self.landing.items()]
-        if len(cards) > 6:
-            sys.exit(f"the home page carries {len(cards)} cards; the owner's rule is six at most")
-        main = ('<section class="section hero-center"><div class="container">\n'
-                "<h1>1bit engine: local LLMs on Strix Halo</h1>\n"
-                f'<p class="lead">{html.escape(HERO_LEAD)}</p>\n'
-                '<div class="cta-row"><a class="btn btn-primary" href="install.html">Get started&nbsp;→</a>'
-                '<a class="btn btn-ghost" href="models.html">Benchmarks&nbsp;→</a></div>\n'
-                "</div></section>\n"
-                '<section class="section"><div class="container">\n'
-                f'<div class="site-grid">{"".join(cards)}</div>\n</div></section>')
+            date, slug, title, *_ = rows[0]
+            latest = (f'<a class="journal" href="{html.escape(slug)}.html">'
+                      f'<time>{html.escape(str(date))}</time><strong>{html.escape(title)}</strong><span>Read ↗</span></a>')
+        main = (ROOT / "site" / "home.html").read_text().replace("{{latest}}", latest)
         self.write("index", HOME_TITLE + SUFFIX, main, "home", "", description=HOME_DESCRIPTION,
-                   lastmod=max(last_commit_date(ROOT / "tools" / "site.py"), self.posts_modified()),
+                   lastmod=max(last_commit_date(ROOT / "site" / "home.html"), last_commit_date(ROOT / "tools" / "site.py"), self.posts_modified()),
                    jsonld=jsonld_graph(software_node(), source_code_node()))
 
     # ── 404 ───────────────────────────────────────────────────────────

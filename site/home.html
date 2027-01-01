@@ -1,0 +1,56 @@
+<!--
+Copyright 2026 bong-water-water-bong
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+<section class="container intro">
+  <div>
+    <p class="eyebrow">1bit engine &nbsp; / &nbsp; Local inference</p>
+    <h1>Run a model<br>on <em>your own</em><br>machine.</h1>
+    <p class="pitch">Serve a GGUF file, connect your app through Lemonade, or boot a Strix Halo machine from USB.</p>
+    <div class="actions"><a class="btn btn-primary" href="downloads.html">Choose a package ↓</a><a href="docs.html">Read the docs →</a></div>
+  </div>
+  <div class="desk">
+    <div class="desk-top"><span>First run</span><span>CPU &nbsp; / &nbsp; GGUF</span></div>
+    <div class="switcher" aria-label="Choose a command">
+      <button aria-pressed="true" data-platform="linux">Linux</button>
+      <button aria-pressed="false" data-platform="windows">Windows</button>
+      <button aria-pressed="false" data-platform="lemonade">Lemonade</button>
+    </div>
+    <p id="hint">With 1bit installed, replace the path with your GGUF file.</p>
+    <pre><code id="example">1bit serve -m /path/to/model.gguf --device cpu --ctx-size 4096 --port 8080</code></pre>
+    <div class="desk-foot"><a id="guide" href="serve.html">Server guide ↗</a><button id="copy">Copy command</button></div>
+    <div class="signal" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="container tracks" aria-label="Release channels">
+  <a href="https://github.com/1bit-MONSTER/engine/releases/latest"><span>Stable</span><strong>Latest release ↗</strong><small>Default update channel</small></a>
+  <a href="https://github.com/1bit-MONSTER/engine/releases/tag/v2026.53-rc2"><span>Testing</span><strong>v2026.53-rc2 ↗</strong><small>Windows x64, Linux and 1bit OS</small></a>
+</section>
+<section class="container learn">
+  <h2>What are you running?</h2>
+  <div class="routes">
+    <a href="strix-halo.html"><span>01 / Hardware</span><h3>Strix Halo →</h3><p>Choose the Radeon GPU, XDNA 2 NPU or CPU for your model.</p></a>
+    <a href="lemonade.html"><span>02 / Integration</span><h3>Lemonade →</h3><p>Find a model in the catalogue and connect your client.</p></a>
+    <a href="models.html"><span>03 / Results</span><h3>Benchmarks →</h3><p>Compare model sizes, hardware and measured speeds.</p></a>
+  </div>
+  <a class="film" href="recordings.html">
+    <img src="assets/video/1bit-os-v2026.53-rc2-live-poster.jpg" alt="" loading="lazy" width="1280" height="912">
+    <div><span class="eyebrow">Watch &nbsp; / &nbsp; 1bit OS</span><h3>From USB to the live console →</h3>
+    <p>See the first boot and follow the installer on an empty virtual disk. Two captioned clips, just over a minute in total.</p></div>
+  </a>
+  <h2>From the build log</h2>
+  {{latest}}
+  <p>Need a hand? <a href="faq.html">Start with the FAQ</a> or <a href="https://discord.gg/fa5m4Vawpa">ask on Discord ↗</a>.</p>
+</section>
