@@ -32,6 +32,15 @@ Rules that hold for every page (also enforced or helped by `tools/site.py`):
 - One `<h1>`; the H2s name the sub-topics people search for (the build stops on a second H1).
 - Every number on a landing page is already on a doc page or in a post; landing pages link to it.
 
+## Package and setup searches
+
+| Question | Primary page | Next step |
+| --- | --- | --- |
+| Which Linux package or Windows ZIP should I download? | downloads.html | Signature and rollback instructions |
+| How do I serve GGUF locally in PowerShell with CPU or Vulkan? | windows-gguf.html | Native Windows test results |
+| What does installing Puppy Linux on a blank disk look like? | recordings.html | Live boot and install videos with timestamps |
+| How do I compare Radeon and XDNA 2 results? | strix-halo.html | Benchmark Space and original CSVs |
+
 ## Clusters
 
 | # | cluster | queries | primary page | supporting pages |

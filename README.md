@@ -16,17 +16,14 @@ limitations under the License.
 -->
 # 1bit.gg: the 1bit engine site
 
-This repository builds [https://1bit.gg/](https://1bit.gg/), the site of the
-[1bit engine](https://github.com/1bit-MONSTER/engine): local LLM inference on the AMD Ryzen AI
-MAX+ 395 (Strix Halo) inside AMD's Lemonade Server, on the Radeon 8060S iGPU through HRX (moving
-to AMD's Loom model programs, model by model) and on the XDNA 2 NPU.
+This repository builds [1bit.gg](https://1bit.gg/), the documentation and blog for [1bit engine](https://github.com/1bit-MONSTER/engine). The home page lives in `site/home.html`. The platform selector and documentation filter use `site/assets/guide.js`.
 
 - `tools/site.py` renders the engine's `README.md` and `docs/*.md` (checked out from
   `1bit-MONSTER/engine`) and this repository's `blog/*.md` with `site/template.html`,
   `site/style.css` and `site/theme.js`.
 - `.github/workflows/pages.yml` builds the site on every pull request, deploys `main` to GitHub
-  Pages, and rebuilds every three hours so engine doc changes reach the site.
-- `site/pages/*.md` are the site's own landing pages (the Strix Halo guide, the FAQ): short hubs
+  Pages, and rebuilds hourly so engine doc changes reach the site.
+- `site/pages/*.md` are the site's own landing pages (downloads, recordings, hardware guide and FAQ): short hubs
   for the searches mapped in `SEO-KEYWORDS.md`, with facts only from the engine docs and the posts.
 - Every page carries its canonical address, Open Graph and Twitter card tags and JSON-LD
   (breadcrumbs, and FAQPage where a page has an FAQ); the build writes `sitemap.xml` (lastmod from
@@ -40,6 +37,7 @@ Build locally:
 python3 -m pip install markdown==3.10.3
 git clone https://github.com/1bit-MONSTER/engine ../engine
 ONEBIT_ENGINE_DIR=../engine python3 tools/site.py _site
+python3 tools/check_pages.py _site
 ```
 
 Apache-2.0, see [LICENSE](https://github.com/1bit-MONSTER/engine/blob/main/LICENSE) in the engine
